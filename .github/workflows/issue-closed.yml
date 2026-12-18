@@ -4,8 +4,13 @@ on:
   issues:
     types: [closed]
 
+permissions:
+  contents: read
+
 jobs:
   issue-closed:
+    permissions:
+      issues: write
     runs-on: ubuntu-latest
     steps:
       # 追加标签
