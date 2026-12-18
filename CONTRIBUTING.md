@@ -105,6 +105,15 @@ Layui 遵循 [约定式提交](https://www.conventionalcommits.org/zh-hans/v1.0.
 
 确保以上所有步骤都符合要求后，即可等待项目成员对您的代码进行 Review 及合并评估。
 
+### 修改 GitHub Actions 工作流
+
+`.github/workflows/actions.lock` 是 GitHub 的[工作流依赖锁定文件](https://docs.github.com/zh/actions/concepts/security/workflow-dependency-lockfiles)，工作流用到的每个 action 都必须记录在其中。修改任何 `uses:` 行后，请在仓库根目录[重新生成](https://docs.github.com/zh/actions/how-tos/secure-your-work/lock-workflow-dependencies)，并与改动一起提交：
+
+```bash
+gh extension install github/gh-actions-lock # 仅首次需要
+gh actions-lock
+```
+
 ### 其他参考资料
 
 - [Conventional Commits](https://www.conventionalcommits.org/zh-hans/v1.0.0/)
